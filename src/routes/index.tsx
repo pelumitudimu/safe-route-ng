@@ -24,6 +24,8 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:title", content: "SafeRoute Nigeria" },
       { property: "og:description", content: "Community-powered safety for every Nigerian." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Landing,

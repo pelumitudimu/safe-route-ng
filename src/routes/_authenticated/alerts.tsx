@@ -71,6 +71,7 @@ function AlertsPage() {
       title="Alerts & Verification"
       action={
         <>
+          <Button asChild size="sm" variant="outline"><Link to="/crisis">Crisis help</Link></Button>
           <Link to="/emergency">
             <Button size="sm" variant="outline" className="gap-1.5">
               <PhoneCall className="h-4 w-4" />

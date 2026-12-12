@@ -18,11 +18,12 @@ export function useLiveIncidents(limit = 500) {
   const query = useQuery({
     queryKey: ["incidents"],
     queryFn: async () => {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from("incidents")
         .select("*")
         .order("created_at", { ascending: false })
         .limit(limit);
+      if (error) throw error;
       return (data ?? []) as Incident[];
     },
     // Realtime keeps this current; polling is a safety net for dropped sockets.

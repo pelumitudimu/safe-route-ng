@@ -41,6 +41,7 @@ const NAV = [
   { to: "/statistics", label: "Statistics", icon: BarChart3 },
   { to: "/circle", label: "Family & Friends", icon: Users },
   { to: "/emergency", label: "Emergency Numbers", icon: PhoneCall },
+  { to: "/crisis", label: "Crisis Response", icon: Siren },
   { to: "/alerts", label: "Alerts", icon: Bell },
   { to: "/profile", label: "Profile", icon: User },
 ] as const;
@@ -153,6 +154,11 @@ export function AppLayout({
                   <p className="truncate text-xs text-muted-foreground">{user?.email}</p>
                 </div>
                 <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <Link to="/crisis">
+                    <Siren className="mr-2 h-4 w-4" /> Crisis Response
+                  </Link>
+                </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link to="/profile">
                     <User className="mr-2 h-4 w-4" /> Profile
